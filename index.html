@@ -24,7 +24,7 @@
       <button class="nav-button locked" type="button" disabled aria-disabled="true" title="Coming soon">Overlay <span class="lock-mark"></span></button>
       <button class="nav-button locked" type="button" disabled aria-disabled="true" title="Coming soon">Studio <span class="lock-mark"></span></button>
     </nav>
-    <div class="topbar-right"><span class="status-dot"></span><span>KODAMESH</span></div>
+    <div class="topbar-right"><span class="status-dot"></span><span>PORTPACK</span></div>
   </header>
 
   <main class="layout">
@@ -33,23 +33,24 @@
         <img src="assets/kodamesh-logo.webp" alt="KodaMesh crystal logo">
       </div>
       <div class="brand-copy">
-        <p class="eyebrow"></p>
+        <p class="eyebrow">BRIDGE DUELS TOOLKIT</p>
         <h1>PortPack<span>.</span></h1>
-        <p class="brand-description">From .zip to a BridgeDuels Pack</p>
+        <p class="brand-description">Turn your resource pack into a Bridge Duels-ready format.</p>
       </div>
       <div class="brand-foot">
         <span class="mini-line"></span>
-        <span></span>
+        <span>BUILT FOR CREATORS</span>
       </div>
     </aside>
 
     <section class="workspace" aria-labelledby="workspace-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"></p>
+          <p class="eyebrow">WORKSPACE / 01</p>
           <h2 id="workspace-title">Import pack</h2>
-          <p class="section-subtitle">Drop a Minecraft Texture Pack here or browse your file</p>
+          <p class="section-subtitle">Drop a resource pack here or browse your files.</p>
         </div>
+        <div class="format-pill"><span class="format-dot"></span> ZIP RESOURCE PACK</div>
       </div>
 
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP resource pack">
@@ -63,52 +64,44 @@
         <h3 id="drop-title">Drop your pack here</h3>
         <p class="drop-hint">ZIP files only <span>·</span> up to 100 MB</p>
         <button class="browse-button" id="browse-button" type="button">Browse files</button>
-        <p class="drop-footnote">Your file is selected locally in this browser</p>
+        <p class="drop-footnote">Your file is selected locally in this browser.</p>
       </div>
 
       <div class="file-card hidden" id="file-card">
         <div class="file-icon">ZIP</div>
         <div class="file-info">
-          <strong id="file-name">texture-pack.zip</strong>
+          <strong id="file-name">resource-pack.zip</strong>
           <span id="file-meta">0 MB · Ready to validate</span>
         </div>
         <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected file">×</button>
       </div>
 
+      <div class="action-row">
+        <div class="privacy-note"><span class="shield-mark"></span><span>Roblox credentials stay on the server.</span></div>
         <button class="primary-button" id="port-button" type="button" disabled>
-          <span>Upload</span><span class="button-arrow">↗</span>
+          <span>Port pack</span><span class="button-arrow">↗</span>
         </button>
       </div>
 
       <div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
 
-      <section class="results" aria-labelledby="results-title">
-        <div class="results-heading">
-          <div>
-            <p class="eyebrow">OUTPUT</p>
-            <h2 id="results-title">Your results</h2>
-          </div>
-        </div>
-        <div class="result-grid">
-          <article class="result-card">
-            <div class="result-card-top"><span class="result-type">01 / MAIN JSON</span><span class="result-status" id="main-state">—</span></div>
-            <h3>MAIN JSON</h3>
-            <p class="result-description"></p>
-            <textarea class="result-output" id="main-output" spellcheck="false" readonly placeholder="No main JSON yet"></textarea>
-            <button class="copy-button" id="copy-main" type="button" disabled>Copy JSON</button>
-          </article>
-          <article class="result-card">
-            <div class="result-card-top"><span class="result-type">02 / SKY JSON</span><span class="result-status" id="sky-state">—</span></div>
-            <h3>Sky JSON</h3>
-            <p class="result-description"></p>
-            <textarea class="result-output" id="sky-output" spellcheck="false" readonly placeholder="No sky JSON yet"></textarea>
-            <button class="copy-button" id="copy-sky" type="button" disabled>Copy JSON</button>
-          </article>
-        </div>
+      <section class="terminal-panel hidden" id="terminal-panel" aria-live="polite">
+        <div class="terminal-heading"><div><p class="eyebrow">PORTPACK / LIVE</p><h2>Conversion terminal</h2></div><span class="terminal-state" id="terminal-state">INITIALIZING</span></div>
+        <div class="terminal-progress-label"><span id="progress-label">1%</span><span id="progress-status">Preparing upload</span></div>
+        <div class="terminal-progress-track" role="progressbar" aria-label="PortPack progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="terminal-progress-fill" id="progress-fill"></div></div>
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
       </section>
       <footer class="workspace-footer"><span>KODAMESH PORTPACK</span><span>HOME / IMPORT</span></footer>
     </section>
   </main>
+  <div class="results-overlay hidden" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><section class="results-modal">
+    <button class="modal-close" id="close-results" type="button" aria-label="Close results">×</button>
+    <div class="modal-heading"><p class="eyebrow">PORTPACK / COMPLETE</p><h2 id="modal-title">Your pack is ready<span>.</span></h2><p>Copy the generated JSON payloads below.</p></div>
+    <div class="modal-result-grid">
+      <article class="modal-result-card"><div class="modal-card-top"><span class="result-type">01 / MAIN JSON</span><span class="result-status">COMPRESSED</span></div><h3>Main JSON</h3><p class="result-description">Compressed Bridge Duels payload.</p><textarea class="modal-json-output" id="main-output" spellcheck="false" readonly></textarea><button class="copy-button" id="copy-main" type="button">Copy Main JSON</button></article>
+      <article class="modal-result-card"><div class="modal-card-top"><span class="result-type">02 / SKY JSON</span><span class="result-status" id="sky-state">READY</span></div><h3>Sky JSON</h3><p class="result-description">Sky overlay face mappings.</p><textarea class="modal-json-output" id="sky-output" spellcheck="false" readonly></textarea><button class="copy-button" id="copy-sky" type="button">Copy Sky JSON</button></article>
+    </div><p class="modal-footer-note">Closing this window resets the workspace for your next pack.</p>
+  </section></div>
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
 </body>
